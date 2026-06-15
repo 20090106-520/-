@@ -10,6 +10,7 @@ from app.api.endpoints import memory as memory_ep
 from app.api.endpoints import relation_graph as relation_graph_ep
 from app.api.endpoints import workflow_agent as workflow_agent_ep
 from app.api.endpoints import workflows as workflows_ep
+from app.api.endpoints import skills as skills_ep
 
 
 api_router = APIRouter()
@@ -29,3 +30,4 @@ api_router.include_router(relation_graph_ep.router, prefix="/relation-graph", ta
 api_router.include_router(foreshadow_ep.router, prefix="/foreshadow", tags=["foreshadow"])
 api_router.include_router(knowledge_ep.router, prefix="/knowledge", tags=["knowledge"])
 api_router.include_router(workflows_ep.router, tags=["workflows"])
+api_router.include_router(skills_ep.router, prefix="/skills", tags=["skills"])

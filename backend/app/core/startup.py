@@ -13,6 +13,7 @@ from app.core.events import discover_event_handlers
 from app.db.models import SQLModel
 from app.db.session import engine
 from app.services.workflow.registry import discover_workflow_nodes
+from app.services.ai.skills.registry import discover_skills
 
 
 def init_database():
@@ -143,6 +144,18 @@ def register_workflow_nodes():
     logger.info("[启动] 工作流节点注册完成")
 
 
+def register_skills():
+    """注册 Agent 技能
+
+    自动发现并导入所有技能模块以触发 @skill 装饰器。
+    """
+    logger.info("[启动] 注册 Agent 技能...")
+    # 导入技能模块以触发注册
+    import app.services.ai.skills  # noqa: F401
+    discover_skills()
+    logger.info("[启动] Agent 技能注册完成")
+
+
 def cleanup_zombie_runs():
     """清理死机运行
 
@@ -193,7 +206,9 @@ def startup():
     register_event_handlers()
     # 4. 注册工作流节点
     register_workflow_nodes()
-    # 5. 清理死机运行
+    # 5. 注册 Agent 技能
+    register_skills()
+    # 6. 清理死机运行
     cleanup_zombie_runs()
 
     logger.info("=" * 50)

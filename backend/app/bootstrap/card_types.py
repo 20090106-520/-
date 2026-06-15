@@ -69,6 +69,14 @@ FIELD_TITLE_ZH_MAP: Dict[str, str] = {
     "influence": "影响力",
     "relationship": "关系",
     "dynamic_info": "动态信息",
+    "skills": "技能/能力",
+    "character_name": "角色名称",
+    "power_system": "力量体系",
+    "current_realm": "当前境界",
+    "skill_tree": "技能树",
+    "talent_description": "天赋/体质",
+    "special_abilities": "特殊能力",
+    "growth_notes": "成长规划",
 }
 
 _CJK_RE = re.compile(r"[\u4e00-\u9fff]")
@@ -254,6 +262,15 @@ def create_default_card_types(session: Session) -> None:
         "组织卡": {"default_ai_context_template": None},
         "物品卡": {"default_ai_context_template": None, "is_ai_enabled": False},
         "概念卡": {"default_ai_context_template": None, "is_ai_enabled": False},
+        "角色技能卡": {
+            "default_ai_context_template": (
+                "角色信息:@type:角色卡[previous].{content.name,content.personality,content.core_drive}\n"
+                "世界观力量体系:@世界观设定.content.world_view\n"
+                "金手指/特殊能力:@金手指.content.special_abilities\n"
+                "概念/规则:@type:概念卡[previous:global].{content.name,content.rule_definition,content.mastery_hint}\n"
+                "请为该角色设计技能/能力体系。"
+            ),
+        },
         "文件夹": {"is_singleton": False, "is_ai_enabled": False, "default_ai_context_template": None},
     }
 
@@ -275,6 +292,7 @@ def create_default_card_types(session: Session) -> None:
         "组织卡": {"prompt_name": "关系提取", "temperature": 0.6, "max_tokens": 4096, "timeout": 120},
         "物品卡": None,
         "概念卡": None,
+        "角色技能卡": {"prompt_name": "内容生成", "temperature": 0.7, "max_tokens": 4096, "timeout": 120},
     }
 
     # 类型名称到内置响应模型的映射（直接用于生成 json_schema）
@@ -297,6 +315,7 @@ def create_default_card_types(session: Session) -> None:
         "组织卡": "OrganizationCard",
         "物品卡": "ItemCard",
         "概念卡": "ConceptCard",
+        "角色技能卡": "CharacterSkillCard",
         "文件夹": "Text",
     }
 

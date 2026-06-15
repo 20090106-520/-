@@ -11,6 +11,7 @@ from .structured import StructuredGenerateNode
 from .debate import DebateNode
 from .batch_structured import BatchStructuredNode
 from .sequential_structured import SequentialStructuredNode
+from .skill_invoke import SkillInvokeNode, SkillListNode
 
 __all__ = [
     "ContextAssembleNode",
@@ -21,4 +22,6 @@ __all__ = [
     "DebateNode",
     "BatchStructuredNode",
     "SequentialStructuredNode",
+    "SkillInvokeNode",
+    "SkillListNode",
 ]

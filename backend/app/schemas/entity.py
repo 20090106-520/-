@@ -26,6 +26,21 @@ DYNAMIC_INFO_TYPES: List[str] = [
     "心理想法/目标快照",
 ]
 
+SkillLevelType = Literal["入门", "小成", "大成", "圆满", "超凡", "入圣"]
+
+SKILL_LEVELS: List[str] = ["入门", "小成", "大成", "圆满", "超凡", "入圣"]
+
+
+class CharacterSkillItem(BaseModel):
+    """角色技能项"""
+    name: str = Field(description="技能/能力名称")
+    category: str = Field(default="功法/技能", description="技能类别")
+    level: SkillLevelType = Field(default="入门", description="当前境界/熟练度")
+    description: str = Field(default="", description="技能描述")
+    prerequisites: List[str] = Field(default_factory=list, description="前置技能名称")
+    cost_or_limitation: Optional[str] = Field(default=None, description="使用代价或限制")
+    growth_path: Optional[str] = Field(default=None, description="进阶路径描述")
+
 EntityType = Literal["character", "scene", "organization", "item", "concept"]
 
 
@@ -88,6 +103,10 @@ class CharacterCard(CharacterCardCore):
     personality: str = Field(description="性格关键词")
     core_drive: str = Field(description="核心驱动力/目标")
     character_arc: str = Field(description="角色在全书中的弧光")
+    skills: List[CharacterSkillItem] = Field(
+        default_factory=list,
+        description="角色技能/能力列表，定义角色的技能树",
+    )
     dynamic_info: Dict[DynamicInfoType, List[DynamicInfoItem]] = Field(
         default_factory=dict,
         description="动态信息字典，留空，系统会自动维护",
@@ -162,3 +181,20 @@ class ConceptCard(Entity):
     counter_relations: List[str] = Field(default_factory=list, description="对立、克制或限制关系")
     mastery_hint: Optional[str] = Field(default=None, description="掌握门槛、领悟方式或常见使用者")
     known_by: List[str] = Field(default_factory=list, description="已知掌握、知晓或受影响的实体")
+
+
+class CharacterSkillCard(BaseModel):
+    """角色技能卡 - 独立管理角色的技能/能力体系"""
+    character_name: str = Field(description="角色名称")
+    power_system: str = Field(default="", description="力量体系概述（如修仙/魔法/武道等）")
+    current_realm: Optional[str] = Field(default=None, description="当前修为/等级境界")
+    skill_tree: List[CharacterSkillItem] = Field(
+        default_factory=list,
+        description="技能树：角色已掌握或正在修炼的技能列表",
+    )
+    talent_description: Optional[str] = Field(default=None, description="天赋/体质描述")
+    special_abilities: List[str] = Field(
+        default_factory=list,
+        description="特殊能力/金手指（引用自金手指卡片）",
+    )
+    growth_notes: str = Field(default="", description="能力成长规划备注")

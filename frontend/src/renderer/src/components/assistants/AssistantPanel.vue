@@ -123,6 +123,12 @@
         <el-select v-model="overrideLlmId" placeholder="选择模型" size="small" style="width: 200px">
           <el-option v-for="m in llmOptions" :key="m.id" :label="(m.display_name || m.model_name)" :value="m.id" />
         </el-select>
+        <el-popover placement="top" :width="400" trigger="click">
+          <template #reference>
+            <el-button size="small" type="warning" plain>技能</el-button>
+          </template>
+          <SkillPanel />
+        </el-popover>
       </div>
       
       <AgentComposer
@@ -227,6 +233,7 @@ import { Plus, Promotion, ChatDotRound, Delete, Clock, Document, Close, VideoPau
 import { ElMessage } from 'element-plus'
 import AgentMessageList from '@/components/shared/AgentMessageList.vue'
 import AgentComposer from '@/components/shared/AgentComposer.vue'
+import SkillPanel from '@/components/skills/SkillPanel.vue'
 import { useAssistantStore } from '@renderer/stores/useAssistantStore'
 import { useProjectStore } from '@renderer/stores/useProjectStore'
 import { useCardStore } from '@renderer/stores/useCardStore'

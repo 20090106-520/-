@@ -1099,6 +1099,11 @@ def move_card(
         return to_dict(result)
 
 
+from app.services.ai.skills.skill_tools import (
+    SKILL_TOOLS as _SKILL_TOOLS,
+    SKILL_TOOL_REGISTRY as _SKILL_TOOL_REGISTRY,
+)
+
 # 导出所有 LangChain 工具（已通过 @tool 装饰）
 ASSISTANT_TOOLS = [
     search_cards,
@@ -1113,7 +1118,7 @@ ASSISTANT_TOOLS = [
     get_review_record,
     get_card_type_schema,
     get_card_content,
-]
+] + _SKILL_TOOLS
 
 ASSISTANT_TOOL_REGISTRY = {tool.name: tool for tool in ASSISTANT_TOOLS}
 
