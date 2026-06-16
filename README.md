@@ -1,6 +1,6 @@
 <div align="center">
 
-# NovelForge
+# 神姬小说写作
 
 <p><strong>新一代 AI 长篇小说创作引擎</strong></p>
 
