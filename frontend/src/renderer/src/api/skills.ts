@@ -1,17 +1,15 @@
 import request from './request'
 
-const BASE = '/api/skills'
-
 export function listSkills(category?: string) {
-  return request.get(BASE, { params: { category } })
+  return request.get('/skills', { category })
 }
 
 export function getSkillDetail(skillName: string) {
-  return request.get(`${BASE}/${skillName}`)
+  return request.get(`/skills/${skillName}`)
 }
 
 export function listSkillCategories() {
-  return request.get(`${BASE}/categories`)
+  return request.get('/skills/categories')
 }
 
 export function invokeSkill(
@@ -20,7 +18,5 @@ export function invokeSkill(
   userPrompt?: string,
   cardId?: number
 ) {
-  return request.post(`${BASE}/${skillName}/invoke`, null, {
-    params: { project_id: projectId, user_prompt: userPrompt, card_id: cardId },
-  })
+  return request.post(`/skills/${skillName}/invoke?project_id=${projectId}&user_prompt=${encodeURIComponent(userPrompt || '')}&card_id=${cardId || ''}`)
 }

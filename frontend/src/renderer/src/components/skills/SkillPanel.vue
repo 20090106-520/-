@@ -34,7 +34,7 @@ const categoryLabels: Record<string, string> = {
 async function loadSkills() {
   loading.value = true
   try {
-    const res = await listSkills()
+    const res: any = await listSkills()
     if (res.data?.success) {
       skills.value = res.data.skills || []
     }
@@ -47,7 +47,7 @@ async function loadSkills() {
 
 async function loadCategories() {
   try {
-    const res = await listSkillCategories()
+    const res: any = await listSkillCategories()
     if (res.data?.success) {
       categories.value = res.data.categories || []
     }
@@ -63,7 +63,7 @@ async function handleInvoke() {
   }
   invoking.value = true
   try {
-    const res = await invokeSkill(
+    const res: any = await invokeSkill(
       selectedSkill.value.name,
       projectId.value,
       invokePrompt.value
